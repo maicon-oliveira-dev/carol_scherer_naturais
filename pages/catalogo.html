@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore os produtos da curadoria Carol Scherer Naturais.">
+    <title>Catálogo | Carol Scherer Naturais</title>
+    <link rel="stylesheet" href="../assets/css/tokens.css">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/home.css">
+    <link rel="stylesheet" href="../assets/css/catalogo.css">
+    <script src="../assets/js/menu.js" defer></script>
+    <script src="../assets/js/config.js" defer></script>
+    <script src="../assets/js/produtos.js" defer></script>
+    <script src="../assets/js/catalogo-core.js" defer></script>
+    <script src="../assets/js/app.js" defer></script>
+</head>
+<body data-root="../">
+    <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="site-brand" href="../index.html" aria-label="Carol Scherer Naturais, início">
+                <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" fill="none"><circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="1.2"/><path d="M14 32c1-10 7-18 17-22-1 11-6 18-17 22Zm0 0c3-7 8-12 14-17M16 25c-5-2-7-6-7-11 6 2 9 5 10 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="site-brand__text"><strong>Carol Scherer</strong><small>Naturais</small></span>
+            </a>
+            <nav class="site-nav" aria-label="Navegação principal"><ul><li><a href="../index.html">Início</a></li><li><a href="../pages/marcas.html">Marcas</a></li><li><a href="../pages/catalogo.html" aria-current="page">Catálogo</a></li></ul></nav>
+            <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu"><span class="menu-button__icon" aria-hidden="true"></span><span class="visually-hidden">Menu</span></button>
+        </div>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Navegação móvel" hidden><div class="container"><ul><li><a href="../index.html">Início</a></li><li><a href="../pages/marcas.html">Marcas</a></li><li><a href="../pages/catalogo.html" aria-current="page">Catálogo</a></li></ul></div></nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+        <section class="container section page-intro">
+            <p class="eyebrow">Vitrine</p><h1>Catálogo</h1><p>Encontre produtos por nome, marca ou categoria.</p>
+            <form class="catalog-filters" id="catalog-filters" role="search">
+                <label>Buscar produto<input id="filter-search" type="search" placeholder="Nome ou código" autocomplete="off"></label>
+                <label>Marca<select id="filter-brand"><option value="">Todas as marcas</option><option value="biozenthi">Biozenthi</option><option value="herbia">Herbia</option><option value="doterra">dōTERRA</option></select></label>
+                <label>Categoria<select id="filter-category"><option value="">Todas as categorias</option></select></label>
+                <button class="button button--outline" type="reset">Limpar filtros</button>
+            </form>
+            <p class="result-count" id="result-count" role="status"></p>
+            <div class="product-grid" id="catalog-products"></div>
+            <p class="empty-state" id="catalog-empty" hidden>Nenhum produto encontrado. Ajuste os filtros e tente novamente.</p>
+        </section>
+    </main>
+    <footer class="site-footer"><div class="container footer-inner">
+        <div><strong>Carol Scherer Naturais</strong><p>Curadoria de cuidados pessoais e aromaterapia.</p></div>
+        <a href="../pages/catalogo.html">Explorar catálogo</a>
+    </div></footer>
+    <dialog class="consulta-dialog" id="consulta-dialog" aria-labelledby="consulta-title">
+        <form method="dialog"><button class="dialog-close" aria-label="Fechar">×</button></form>
+        <p class="eyebrow">Atendimento</p><h2 id="consulta-title">Preparar consulta</h2>
+        <p>Revise a mensagem sobre o produto.</p>
+        <textarea id="consulta-message" rows="4" aria-label="Mensagem de consulta"></textarea>
+        <div class="dialog-actions"><button class="button button--primary" id="copy-consulta" type="button">Copiar mensagem</button><a class="button button--primary" id="whatsapp-consulta" target="_blank" rel="noopener noreferrer" hidden>Abrir WhatsApp</a></div>
+        <p class="form-status" id="consulta-status" role="status"></p>
+    </dialog>
+    <noscript><p class="container">Ative o JavaScript para consultar os produtos e filtros.</p></noscript>
+</body>
+</html>

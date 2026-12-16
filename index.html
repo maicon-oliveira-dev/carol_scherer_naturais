@@ -3,73 +3,68 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta
-        name="description"
-        content="MP Modas: vitrine institucional de moda, coleções e marcas selecionadas."
-    >
-    <title>MP Modas — Em breve</title>
-
+    <meta name="description" content="Catálogo de cuidados naturais e óleos essenciais de Carol Scherer.">
+    <title>Início | Carol Scherer Naturais</title>
     <link rel="stylesheet" href="assets/css/tokens.css">
     <link rel="stylesheet" href="assets/css/base.css">
     <link rel="stylesheet" href="assets/css/components.css">
     <link rel="stylesheet" href="assets/css/home.css">
-
-    <script src="assets/js/main.js" defer></script>
+    <link rel="stylesheet" href="assets/css/catalogo.css">
     <script src="assets/js/menu.js" defer></script>
+    <script src="assets/js/config.js" defer></script>
+    <script src="assets/js/produtos.js" defer></script>
+    <script src="assets/js/catalogo-core.js" defer></script>
+    <script src="assets/js/app.js" defer></script>
 </head>
-<body>
+<body data-root="./">
     <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
-
     <header class="site-header">
         <div class="container site-header__inner">
-            <a class="site-brand" href="index.html" aria-label="MP Modas — ir para a página inicial">
-                <span class="site-brand__name">MP Modas</span>
+            <a class="site-brand" href="index.html" aria-label="Carol Scherer Naturais, início">
+                <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" fill="none"><circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="1.2"/><path d="M14 32c1-10 7-18 17-22-1 11-6 18-17 22Zm0 0c3-7 8-12 14-17M16 25c-5-2-7-6-7-11 6 2 9 5 10 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="site-brand__text"><strong>Carol Scherer</strong><small>Naturais</small></span>
             </a>
-
-            <nav class="site-nav" aria-label="Navegação principal">
-                <ul class="site-nav__list">
-                    <li><a class="site-nav__link" href="index.html" aria-current="page">Início</a></li>
-                    <li><a class="site-nav__link" href="pages/masculino.html">Masculino</a></li>
-                    <li><a class="site-nav__link" href="pages/feminino.html">Feminino</a></li>
-                    <li><a class="site-nav__link" href="pages/marcas.html">Marcas</a></li>
-                    <li><a class="site-nav__link" href="pages/sobre.html">A Loja</a></li>
-                </ul>
-            </nav>
-
-            <button
-                class="menu-button"
-                type="button"
-                aria-controls="mobile-menu"
-                aria-expanded="false"
-                aria-label="Abrir menu"
-            >
-                <span class="menu-button__icon" aria-hidden="true"></span>
-                <span class="visually-hidden">Menu</span>
-            </button>
+            <nav class="site-nav" aria-label="Navegação principal"><ul><li><a href="index.html" aria-current="page">Início</a></li><li><a href="pages/marcas.html">Marcas</a></li><li><a href="pages/catalogo.html">Catálogo</a></li></ul></nav>
+            <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu"><span class="menu-button__icon" aria-hidden="true"></span><span class="visually-hidden">Menu</span></button>
         </div>
-
-        <nav class="mobile-menu" id="mobile-menu" aria-label="Navegação móvel" hidden>
-            <div class="container mobile-menu__inner">
-                <ul class="mobile-menu__list">
-                    <li><a class="mobile-menu__link" href="index.html" aria-current="page">Início</a></li>
-                    <li><a class="mobile-menu__link" href="pages/masculino.html">Masculino</a></li>
-                    <li><a class="mobile-menu__link" href="pages/feminino.html">Feminino</a></li>
-                    <li><a class="mobile-menu__link" href="pages/marcas.html">Marcas</a></li>
-                    <li><a class="mobile-menu__link" href="pages/sobre.html">A Loja</a></li>
-                </ul>
-            </div>
-        </nav>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Navegação móvel" hidden><div class="container"><ul><li><a href="index.html" aria-current="page">Início</a></li><li><a href="pages/marcas.html">Marcas</a></li><li><a href="pages/catalogo.html">Catálogo</a></li></ul></div></nav>
     </header>
-
     <main id="main-content" tabindex="-1">
-        <!-- As seções institucionais da MP Modas serão incluídas nas próximas etapas. -->
+        <section class="hero"><div class="container hero__layout">
+            <div class="hero__copy"><p class="eyebrow">Curadoria de cuidados naturais</p>
+                <h1>Beleza natural para o seu ritual diário.</h1>
+                <p>Conheça uma seleção de cuidados pessoais e óleos essenciais de Biozenthi, Herbia e dōTERRA.</p>
+                <div class="hero__actions"><a class="button button--primary" href="pages/catalogo.html">Explorar catálogo <span aria-hidden="true">↗</span></a><a class="text-link" href="pages/marcas.html">Conhecer marcas</a></div>
+            </div>
+            <div class="hero__art" aria-hidden="true">
+                <svg class="hero__botanical" viewBox="0 0 400 400" fill="none"><g stroke="currentColor" stroke-width="1.2"><path d="M47 355C93 264 135 150 275 38M82 289C66 257 68 222 75 197c24 23 35 48 30 71M107 247c-3-37 7-68 23-91 15 26 18 49 8 69M145 197c6-37 23-65 44-82 7 28 5 53-8 71M190 151c13-34 34-56 58-68 0 25-7 48-24 65M98 270c31-25 66-31 94-26-19 26-46 42-78 43M139 219c34-25 68-32 98-27-22 25-51 39-82 43M188 170c36-23 70-26 97-18-24 23-52 34-82 36M232 120c33-19 63-20 88-10-21 20-48 30-75 28"/></g></svg>
+                <img class="hero-product hero-product--left" src="assets/img/produtos/biozenthi/biozenthi-hidratante-nutritivo-corporal.webp" alt="" width="800" height="800"><img class="hero-product hero-product--center" src="assets/img/produtos/doterra/doterra-lavender-lavanda.webp" alt="" width="800" height="800"><img class="hero-product hero-product--right" src="assets/img/produtos/herbia/herbia-espuma-de-limpeza-facial.webp" alt="" width="800" height="800">
+            </div>
+        </div></section>
+        <section class="container section" aria-labelledby="brands-title">
+            <div class="section-heading"><div><p class="eyebrow">Nossa seleção</p><h2 id="brands-title">Explore por marca</h2></div><a class="text-link" href="pages/marcas.html">Todas as marcas</a></div>
+            <div class="brand-grid">
+                <a class="brand-card brand-card--bio" href="pages/catalogo.html?marca=biozenthi"><span>01 / Cuidados pessoais</span><strong>Biozenthi</strong><b aria-hidden="true">↗</b></a>
+                <a class="brand-card brand-card--herbia" href="pages/catalogo.html?marca=herbia"><span>02 / Cuidados naturais</span><strong>Herbia</strong><b aria-hidden="true">↗</b></a>
+                <a class="brand-card brand-card--doterra" href="pages/catalogo.html?marca=doterra"><span>03 / Óleos essenciais</span><strong>dōTERRA</strong><b aria-hidden="true">↗</b></a>
+            </div>
+        </section>
+        <section class="section section--soft" aria-labelledby="selection-title"><div class="container">
+            <div class="section-heading"><div><p class="eyebrow">Vitrine</p><h2 id="selection-title">Produtos em destaque</h2></div><a class="text-link" href="pages/catalogo.html">Ver catálogo completo</a></div>
+            <div class="product-grid" id="featured-products"></div>
+        </div></section>
     </main>
-
-    <footer class="site-footer">
-        <div class="container site-footer__inner">
-            <p class="site-footer__brand">MP Modas</p>
-            <p class="site-footer__note">Vitrine institucional em desenvolvimento.</p>
-        </div>
-    </footer>
+    <footer class="site-footer"><div class="container footer-inner">
+        <div><strong>Carol Scherer Naturais</strong><p>Curadoria de cuidados pessoais e aromaterapia.</p></div>
+        <a href="pages/catalogo.html">Explorar catálogo</a>
+    </div></footer>
+    <dialog class="consulta-dialog" id="consulta-dialog" aria-labelledby="consulta-title">
+        <form method="dialog"><button class="dialog-close" aria-label="Fechar">×</button></form>
+        <p class="eyebrow">Atendimento</p><h2 id="consulta-title">Preparar consulta</h2>
+        <p>Revise a mensagem sobre o produto.</p>
+        <textarea id="consulta-message" rows="4" aria-label="Mensagem de consulta"></textarea>
+        <div class="dialog-actions"><button class="button button--primary" id="copy-consulta" type="button">Copiar mensagem</button><a class="button button--primary" id="whatsapp-consulta" target="_blank" rel="noopener noreferrer" hidden>Abrir WhatsApp</a></div>
+        <p class="form-status" id="consulta-status" role="status"></p>
+    </dialog>
+    <noscript><p class="container">Ative o JavaScript para consultar os produtos e filtros.</p></noscript>
 </body>
 </html>

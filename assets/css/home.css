@@ -1,1 +1,19 @@
-/* Estilos específicos da página inicial serão adicionados nas próximas etapas. */
+.hero { background: linear-gradient(115deg, #fbf8f1 15%, #f1eadb 100%); border-bottom: 1px solid var(--color-border); }
+.hero__layout { display: grid; align-items: center; gap: 1.5rem; padding-block: clamp(2rem, 4vw, 4.5rem); }
+.hero__copy { max-width: 40rem; }
+.hero__copy h1 { font-size: clamp(2.65rem, 6.2vw, 6rem); letter-spacing: -.065em; line-height: .98; margin: .9rem 0 1.25rem; }
+.hero__copy > p:not(.eyebrow) { max-width: 35rem; font-size: clamp(1rem, 1.5vw, 1.2rem); color: var(--color-ink-muted); }
+.hero__actions { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; margin-top: 1.8rem; }
+.hero__art { position: relative; isolation: isolate; width: 100%; aspect-ratio: 1.22; overflow: hidden; border: 1px solid #d5cbb7; border-radius: 48% 48% 1rem 1rem; background: radial-gradient(ellipse at 50% 30%, #fbf4e3 0%, #d9ceb4 75%, #c1b797 100%); }
+.hero__art::before { position: absolute; z-index: -1; inset: 73% -10% -20%; border-radius: 50%; background: linear-gradient(#d0c3a6, #bcb18f); box-shadow: 0 -1px 0 #b9ad92; content: ""; }
+.hero__botanical { position: absolute; width: 63%; height: 85%; right: -9%; top: 0; color: #657a5d; opacity: .4; }
+.hero-product { position: absolute; height: auto; width: 51%; bottom: 7%; filter: drop-shadow(0 7px 5px #35321d26); }
+.hero-product--left { left: 1%; bottom: 8%; width: 47%; transform: rotate(-7deg); }
+.hero-product--center { left: 23%; bottom: 12%; width: 55%; z-index: 2; }
+.hero-product--right { right: 0; bottom: 5%; width: 45%; transform: rotate(6deg); z-index: 1; }
+@media (min-width: 56rem) {
+    .hero__layout { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 6rem); min-height: 30rem; }
+}
+@media (max-width: 35rem) {
+    .hero__art { max-width: 27rem; margin-inline: auto; }
+}

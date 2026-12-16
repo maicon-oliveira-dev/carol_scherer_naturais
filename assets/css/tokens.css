@@ -1,44 +1,29 @@
 :root {
     color-scheme: light;
-
-    --color-ink: #171717;
-    --color-ink-muted: #5c5c5c;
-    --color-canvas: #f5f5f3;
-    --color-surface: #ffffff;
-    --color-surface-raised: #ececea;
-    --color-border: #d8d8d4;
-    --color-border-strong: #a9a9a3;
-    --color-focus: #2c5cff;
-
-    --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-display: var(--font-sans);
-    --text-xs: 0.75rem;
-    --text-sm: 0.875rem;
+    --color-canvas: #fbf8f1;
+    --color-surface: #fffdf7;
+    --color-surface-raised: #f1ecdf;
+    --color-ink: #24362c;
+    --color-ink-muted: #526157;
+    --color-primary: #213a31;
+    --color-sage: #71836b;
+    --color-sage-text: #53654d;
+    --color-gold: #a68551;
+    --color-border: #ded8ca;
+    --color-border-strong: #bcb8a8;
+    --color-focus: #315c47;
+    --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-display: Georgia, "Times New Roman", serif;
     --text-base: 1rem;
-    --text-lg: 1.125rem;
+    --text-sm: .875rem;
     --text-xl: 1.5rem;
-    --text-2xl: clamp(2.25rem, 8vw, 4.5rem);
-
-    --space-1: 0.25rem;
-    --space-2: 0.5rem;
-    --space-3: 0.75rem;
+    --space-3: .75rem;
     --space-4: 1rem;
     --space-5: 1.5rem;
     --space-6: 2rem;
-    --space-7: 3rem;
-    --space-8: 4.5rem;
-
-    --container-max: 80rem;
-    --container-gutter: 1rem;
-    --radius-sm: 0.25rem;
-    --radius-md: 0.5rem;
-    --radius-lg: 1rem;
-    --radius-pill: 999px;
-
+    --container-max: 84rem;
+    --container-gutter: clamp(1rem, 4vw, 3.5rem);
     --transition-fast: 160ms ease;
-    --transition-default: 240ms ease;
-
-    --z-base: 0;
     --z-header: 10;
     --z-menu: 20;
     --z-skip-link: 30;

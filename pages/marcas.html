@@ -1,15 +1,55 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Página provisória das marcas da MP Modas."><title>Marcas | MP Modas</title>
-    <link rel="stylesheet" href="../assets/css/tokens.css"><link rel="stylesheet" href="../assets/css/base.css"><link rel="stylesheet" href="../assets/css/components.css"><link rel="stylesheet" href="../assets/css/pages.css">
-    <script src="../assets/js/main.js" defer></script><script src="../assets/js/menu.js" defer></script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Explore as marcas da curadoria Carol Scherer Naturais.">
+    <title>Marcas | Carol Scherer Naturais</title>
+    <link rel="stylesheet" href="../assets/css/tokens.css">
+    <link rel="stylesheet" href="../assets/css/base.css">
+    <link rel="stylesheet" href="../assets/css/components.css">
+    <link rel="stylesheet" href="../assets/css/home.css">
+    <link rel="stylesheet" href="../assets/css/catalogo.css">
+    <script src="../assets/js/menu.js" defer></script>
+    <script src="../assets/js/config.js" defer></script>
+    <script src="../assets/js/produtos.js" defer></script>
+    <script src="../assets/js/catalogo-core.js" defer></script>
+    <script src="../assets/js/app.js" defer></script>
 </head>
-<body>
+<body data-root="../">
     <a class="skip-link" href="#main-content">Pular para o conteúdo</a>
-    <header class="site-header"><div class="container site-header__inner"><a class="site-brand" href="../index.html" aria-label="MP Modas — ir para a página inicial"><span class="site-brand__name">MP Modas</span></a><nav class="site-nav" aria-label="Navegação principal"><ul class="site-nav__list"><li><a class="site-nav__link" href="../index.html">Início</a></li><li><a class="site-nav__link" href="masculino.html">Masculino</a></li><li><a class="site-nav__link" href="feminino.html">Feminino</a></li><li><a class="site-nav__link" href="marcas.html" aria-current="page">Marcas</a></li><li><a class="site-nav__link" href="sobre.html">A Loja</a></li></ul></nav><button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu"><span class="menu-button__icon" aria-hidden="true"></span><span class="visually-hidden">Menu</span></button></div><nav class="mobile-menu" id="mobile-menu" aria-label="Navegação móvel" hidden><div class="container mobile-menu__inner"><ul class="mobile-menu__list"><li><a class="mobile-menu__link" href="../index.html">Início</a></li><li><a class="mobile-menu__link" href="masculino.html">Masculino</a></li><li><a class="mobile-menu__link" href="feminino.html">Feminino</a></li><li><a class="mobile-menu__link" href="marcas.html" aria-current="page">Marcas</a></li><li><a class="mobile-menu__link" href="sobre.html">A Loja</a></li></ul></div></nav></header>
-    <main id="main-content" tabindex="-1"><section class="container page-intro" aria-labelledby="page-title"><p class="page-intro__eyebrow">MP Modas</p><h1 class="page-intro__title" id="page-title">Marcas</h1><p class="page-intro__text">Esta página está sendo preparada para apresentar as marcas da MP Modas.</p></section><section class="container page-content-placeholder" aria-label="Conteúdo futuro"></section></main>
-    <footer class="site-footer"><div class="container site-footer__inner"><p class="site-footer__brand">MP Modas</p><p class="site-footer__note">Vitrine institucional em desenvolvimento.</p></div></footer>
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="site-brand" href="../index.html" aria-label="Carol Scherer Naturais, início">
+                <svg class="brand-mark" viewBox="0 0 44 44" aria-hidden="true" fill="none"><circle cx="22" cy="22" r="20" stroke="currentColor" stroke-width="1.2"/><path d="M14 32c1-10 7-18 17-22-1 11-6 18-17 22Zm0 0c3-7 8-12 14-17M16 25c-5-2-7-6-7-11 6 2 9 5 10 9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="site-brand__text"><strong>Carol Scherer</strong><small>Naturais</small></span>
+            </a>
+            <nav class="site-nav" aria-label="Navegação principal"><ul><li><a href="../index.html">Início</a></li><li><a href="../pages/marcas.html" aria-current="page">Marcas</a></li><li><a href="../pages/catalogo.html">Catálogo</a></li></ul></nav>
+            <button class="menu-button" type="button" aria-controls="mobile-menu" aria-expanded="false" aria-label="Abrir menu"><span class="menu-button__icon" aria-hidden="true"></span><span class="visually-hidden">Menu</span></button>
+        </div>
+        <nav class="mobile-menu" id="mobile-menu" aria-label="Navegação móvel" hidden><div class="container"><ul><li><a href="../index.html">Início</a></li><li><a href="../pages/marcas.html" aria-current="page">Marcas</a></li><li><a href="../pages/catalogo.html">Catálogo</a></li></ul></div></nav>
+    </header>
+    <main id="main-content" tabindex="-1">
+        <section class="container section page-intro">
+            <p class="eyebrow">Curadoria</p><h1>Marcas</h1><p>Escolha uma marca para explorar seus produtos.</p>
+            <div class="brand-grid">
+                <a class="brand-card brand-card--bio" href="catalogo.html?marca=biozenthi"><span>01 / Cuidados pessoais</span><strong>Biozenthi</strong><b aria-hidden="true">↗</b></a>
+                <a class="brand-card brand-card--herbia" href="catalogo.html?marca=herbia"><span>02 / Cuidados naturais</span><strong>Herbia</strong><b aria-hidden="true">↗</b></a>
+                <a class="brand-card brand-card--doterra" href="catalogo.html?marca=doterra"><span>03 / Óleos essenciais</span><strong>dōTERRA</strong><b aria-hidden="true">↗</b></a>
+            </div>
+        </section>
+    </main>
+    <footer class="site-footer"><div class="container footer-inner">
+        <div><strong>Carol Scherer Naturais</strong><p>Curadoria de cuidados pessoais e aromaterapia.</p></div>
+        <a href="../pages/catalogo.html">Explorar catálogo</a>
+    </div></footer>
+    <dialog class="consulta-dialog" id="consulta-dialog" aria-labelledby="consulta-title">
+        <form method="dialog"><button class="dialog-close" aria-label="Fechar">×</button></form>
+        <p class="eyebrow">Atendimento</p><h2 id="consulta-title">Preparar consulta</h2>
+        <p>Revise a mensagem sobre o produto.</p>
+        <textarea id="consulta-message" rows="4" aria-label="Mensagem de consulta"></textarea>
+        <div class="dialog-actions"><button class="button button--primary" id="copy-consulta" type="button">Copiar mensagem</button><a class="button button--primary" id="whatsapp-consulta" target="_blank" rel="noopener noreferrer" hidden>Abrir WhatsApp</a></div>
+        <p class="form-status" id="consulta-status" role="status"></p>
+    </dialog>
+    <noscript><p class="container">Ative o JavaScript para consultar os produtos e filtros.</p></noscript>
 </body>
 </html>
