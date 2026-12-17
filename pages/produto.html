@@ -10,10 +10,14 @@
     <link rel="stylesheet" href="../assets/css/components.css">
     <link rel="stylesheet" href="../assets/css/home.css">
     <link rel="stylesheet" href="../assets/css/catalogo.css">
+    <link rel="stylesheet" href="../assets/css/produto.css">
+    <link rel="stylesheet" href="../assets/css/rotinas.css">
     <script src="../assets/js/menu.js" defer></script>
     <script src="../assets/js/config.js" defer></script>
     <script src="../assets/js/produtos.js" defer></script>
     <script src="../assets/js/catalogo-core.js" defer></script>
+    <script src="../assets/js/fichas.js" defer></script>
+    <script src="../assets/js/rotinas.js" defer></script>
     <script src="../assets/js/app.js" defer></script>
 </head>
 <body data-root="../">
@@ -30,8 +34,27 @@
     </header>
     <main id="main-content" tabindex="-1">
         <section class="container section">
-            <a class="text-link" href="catalogo.html">← Voltar ao catálogo</a>
+            <a class="text-link" id="catalog-return" href="catalogo.html">← Voltar ao catálogo</a>
             <div id="product-detail"></div>
+            <template id="care-routine-template">
+                <section class="care-routine" aria-labelledby="routine-title">
+                    <h2 id="routine-title">Outros cuidados da rotina</h2>
+                    <p>Sugestões editoriais para o dia. Os números indicam apenas os cuidados complementares. Os fabricantes não confirmaram a compatibilidade do conjunto. Siga as orientações de cada rótulo.</p>
+                    <ol role="list"></ol>
+                </section>
+            </template>
+            <template id="product-details">
+                <section class="product-notes" aria-label="Detalhes do produto">
+                    <div role="tablist" aria-label="Informações do produto">
+                        <button type="button" role="tab" id="tab-about" aria-controls="panel-about" aria-selected="true">Sobre</button>
+                        <button type="button" role="tab" id="tab-features" aria-controls="panel-features" aria-selected="false" tabindex="-1">Características</button>
+                        <button type="button" role="tab" id="tab-use" aria-controls="panel-use" aria-selected="false" tabindex="-1">Como usar</button>
+                    </div>
+                    <div role="tabpanel" id="panel-about" aria-labelledby="tab-about" tabindex="0"></div>
+                    <div role="tabpanel" id="panel-features" aria-labelledby="tab-features" tabindex="0" hidden></div>
+                    <div role="tabpanel" id="panel-use" aria-labelledby="tab-use" tabindex="0" hidden></div>
+                </section>
+            </template>
             <p class="empty-state" id="product-missing" hidden>Produto não encontrado. Volte ao catálogo para continuar.</p>
             <div id="related-products" hidden><h2>Outros produtos da marca</h2><div class="product-grid" id="related-grid"></div></div>
         </section>

@@ -22,6 +22,42 @@ test("busca ignora acentos e combina marca e categoria", () => {
     assert.equal(catalog.filterProducts(products, { brand: "doterra", category: "Cuidados faciais" }).length, 0);
 });
 
+test("busca encontra os códigos esperados mesmo com espaços, caixa e acentos diferentes", () => {
+    const cases = [
+        ["Piugene", ["1655", "1714"]], ["  VITAMINA   C ", ["1655"]], ["1655", ["1655"]],
+        ["Espuma", ["HER3054"]], ["Limpeza\t facial", ["HER3054"]],
+        ["Lavanda", ["HER3050", "60203327"]], ["hialuronico", ["HER2516"]],
+        ["Hialurônico", ["HER2516"]], ["doterra", ["60203327", "60203419", "60203323", "60203605", "60203421"]],
+        ["PROTECAO SOLAR", ["1688"]], ["xyz-inexistente", []]
+    ];
+    for (const [search, codes] of cases) {
+        assert.deepEqual(Array.from(catalog.filterProducts(products, { search }), p => p.codigo), codes, search);
+    }
+    assert.equal(catalog.filterProducts(products, { search: "  \t " }).length, 15);
+});
+
+test("nome completo e código recuperam o produto com os filtros combinados", () => {
+    for (const product of products) {
+        for (const search of [product.nome, product.codigo.toLowerCase()]) {
+            const result = catalog.filterProducts(products, {
+                search, brand: product.marcaSlug, category: product.categoria
+            });
+            assert.deepEqual(Array.from(result), [product]);
+        }
+    }
+});
+
+test("a URL recupera os valores reais do cadastro e descarta opções inválidas", () => {
+    const read = query => catalog.readFilters(products, new URLSearchParams(query));
+    assert.deepEqual(read("marca=DOTERRA&categoria=oleos++essenciais&q=+Limao++siciliano+"),
+        { search: "Limao siciliano", brand: "doterra", category: "Óleos essenciais" });
+    assert.deepEqual(read("marca=outra&categoria=invalid&q=++"), { search: "", brand: "", category: "" });
+    for (const p of products) {
+        const params = new URLSearchParams({ q: p.nome, marca: p.marcaSlug, categoria: p.categoria });
+        assert.deepEqual(read(params), { search: p.nome, brand: p.marcaSlug, category: p.categoria });
+    }
+});
+
 test("todas as imagens WebP e fichas de referência estão configuradas", () => {
     for (const product of products) {
         const image = fs.readFileSync(path.join(root, product.imagem));

@@ -8,11 +8,13 @@
     <link rel="stylesheet" href="../assets/css/tokens.css">
     <link rel="stylesheet" href="../assets/css/base.css">
     <link rel="stylesheet" href="../assets/css/components.css">
-    <link rel="stylesheet" href="../assets/css/home.css">
     <link rel="stylesheet" href="../assets/css/catalogo.css">
+    <link rel="stylesheet" href="../assets/css/produto.css">
+    <link rel="stylesheet" href="../assets/css/vitrine.css">
     <script src="../assets/js/menu.js" defer></script>
     <script src="../assets/js/config.js" defer></script>
     <script src="../assets/js/produtos.js" defer></script>
+    <script src="../assets/js/fichas.js" defer></script>
     <script src="../assets/js/catalogo-core.js" defer></script>
     <script src="../assets/js/app.js" defer></script>
 </head>
@@ -29,17 +31,20 @@
         <nav class="mobile-menu" id="mobile-menu" aria-label="Navegação móvel" hidden><div class="container"><ul><li><a href="../index.html">Início</a></li><li><a href="../pages/marcas.html">Marcas</a></li><li><a href="../pages/catalogo.html" aria-current="page">Catálogo</a></li></ul></div></nav>
     </header>
     <main id="main-content" tabindex="-1">
-        <section class="container section page-intro">
-            <p class="eyebrow">Vitrine</p><h1>Catálogo</h1><p>Encontre produtos por nome, marca ou categoria.</p>
-            <form class="catalog-filters" id="catalog-filters" role="search">
-                <label>Buscar produto<input id="filter-search" type="search" placeholder="Nome ou código" autocomplete="off"></label>
-                <label>Marca<select id="filter-brand"><option value="">Todas as marcas</option><option value="biozenthi">Biozenthi</option><option value="herbia">Herbia</option><option value="doterra">dōTERRA</option></select></label>
-                <label>Categoria<select id="filter-category"><option value="">Todas as categorias</option></select></label>
-                <button class="button button--outline" type="reset">Limpar filtros</button>
+        <section class="container showcase">
+            <h1>Catálogo</h1>
+            <form class="catalog-filters" id="catalog-filters" role="search" autocomplete="off">
+                <label>Buscar produto<input id="filter-search" type="search" placeholder="Nome, código ou marca" enterkeyhint="search"></label>
+                <label>Marca<select id="filter-brand"><option value="">Todas</option><option value="biozenthi">Biozenthi</option><option value="herbia">Herbia</option><option value="doterra">dōTERRA</option></select></label>
+                <label>Categoria<select id="filter-category"><option value="">Todas</option></select></label>
+                <button type="reset">Limpar filtros</button>
+                <p class="result-count" id="result-count" role="status" aria-atomic="true"></p>
             </form>
-            <p class="result-count" id="result-count" role="status"></p>
-            <div class="product-grid" id="catalog-products"></div>
-            <p class="empty-state" id="catalog-empty" hidden>Nenhum produto encontrado. Ajuste os filtros e tente novamente.</p>
+            <div id="catalog-products"></div>
+            <div class="empty-state" id="catalog-empty" hidden>
+                <h2>Não encontramos esse produto</h2>
+                <p>Tente uma palavra mais curta ou limpe os filtros para ver toda a seleção.</p>
+            </div>
         </section>
     </main>
     <footer class="site-footer"><div class="container footer-inner">

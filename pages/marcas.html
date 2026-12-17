@@ -8,8 +8,7 @@
     <link rel="stylesheet" href="../assets/css/tokens.css">
     <link rel="stylesheet" href="../assets/css/base.css">
     <link rel="stylesheet" href="../assets/css/components.css">
-    <link rel="stylesheet" href="../assets/css/home.css">
-    <link rel="stylesheet" href="../assets/css/catalogo.css">
+    <link rel="stylesheet" href="../assets/css/marcas.css">
     <script src="../assets/js/menu.js" defer></script>
     <script src="../assets/js/config.js" defer></script>
     <script src="../assets/js/produtos.js" defer></script>
@@ -29,12 +28,52 @@
         <nav class="mobile-menu" id="mobile-menu" aria-label="Navegação móvel" hidden><div class="container"><ul><li><a href="../index.html">Início</a></li><li><a href="../pages/marcas.html" aria-current="page">Marcas</a></li><li><a href="../pages/catalogo.html">Catálogo</a></li></ul></div></nav>
     </header>
     <main id="main-content" tabindex="-1">
-        <section class="container section page-intro">
-            <p class="eyebrow">Curadoria</p><h1>Marcas</h1><p>Escolha uma marca para explorar seus produtos.</p>
-            <div class="brand-grid">
-                <a class="brand-card brand-card--bio" href="catalogo.html?marca=biozenthi"><span>01 / Cuidados pessoais</span><strong>Biozenthi</strong><b aria-hidden="true">↗</b></a>
-                <a class="brand-card brand-card--herbia" href="catalogo.html?marca=herbia"><span>02 / Cuidados naturais</span><strong>Herbia</strong><b aria-hidden="true">↗</b></a>
-                <a class="brand-card brand-card--doterra" href="catalogo.html?marca=doterra"><span>03 / Óleos essenciais</span><strong>dōTERRA</strong><b aria-hidden="true">↗</b></a>
+        <header class="container brands-intro">
+            <h1>Marcas</h1>
+            <p>Três marcas na curadoria de Carol Scherer para o cuidado diário e a aromaterapia.</p>
+            <nav aria-label="Marcas nesta página">
+                <a href="#biozenthi">Biozenthi</a>
+                <a href="#herbia">Herbia</a>
+                <a href="#doterra">dōTERRA</a>
+            </nav>
+        </header>
+        <section class="brand-story" id="biozenthi" tabindex="-1" aria-labelledby="biozenthi-title">
+            <div class="container brand-story__inner">
+                <img class="brand-story__photo" src="../assets/home/piugene_serum_composicao_v1.png"
+                    width="1536" height="1024" alt="Sérum Piugene Vitamina C sobre pedra natural, ao lado de uma romã.">
+                <div class="brand-story__copy">
+                    <img class="brand-story__logo" src="../assets/img/logos/biozenthi.png"
+                        width="659" height="352" alt="Biozenthi">
+                    <h2 id="biozenthi-title"><span class="visually-hidden">Biozenthi — </span>Do rosto aos cabelos</h2>
+                    <p>O sérum Piugene de vitamina C e o protetor solar Onface fazem parte da seleção para o rosto. Para os cabelos, a escolha é o condicionador com óleo de coco.</p>
+                    <a href="catalogo.html?marca=biozenthi">Explorar produtos Biozenthi <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </section>
+        <section class="brand-story" id="herbia" tabindex="-1" aria-labelledby="herbia-title">
+            <div class="container brand-story__inner">
+                <img class="brand-story__photo" src="../assets/home/herbia_espuma_limpeza_facial_home_produto.png"
+                    width="1536" height="1024" alt="Espuma de Limpeza Facial Herbia sobre pedra natural, junto a ramos de lavanda." loading="lazy">
+                <div class="brand-story__copy">
+                    <img class="brand-story__logo" src="../assets/img/logos/herbia.webp"
+                        width="320" height="227" alt="Herbia">
+                    <h2 id="herbia-title"><span class="visually-hidden">Herbia — </span>Limpeza e hidratação facial</h2>
+                    <p>A espuma de limpeza e o gel creme com ácido hialurônico formam a dupla de cuidados faciais da seleção Herbia. A curadoria também inclui o desodorante cristal e óleos essenciais.</p>
+                    <a href="catalogo.html?marca=herbia">Explorar produtos Herbia <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+        </section>
+        <section class="brand-story" id="doterra" tabindex="-1" aria-labelledby="doterra-title">
+            <div class="container brand-story__inner">
+                <img class="brand-story__photo" src="../assets/home/doterra_lavender_lavanda_home_produto.png"
+                    width="1536" height="1024" alt="Frasco de Lavender da dōTERRA sobre travertino, com ramos de lavanda." loading="lazy">
+                <div class="brand-story__copy">
+                    <img class="brand-story__logo" src="../assets/img/logos/doterra.png"
+                        width="1198" height="628" alt="dōTERRA">
+                    <h2 id="doterra-title"><span class="visually-hidden">dōTERRA — </span>Notas florais e cítricas</h2>
+                    <p>Do aroma floral da lavanda às notas cítricas do limão-siciliano, a seleção reúne cinco óleos essenciais. Hortelã-pimenta, copaíba e melaleuca completam a coleção.</p>
+                    <a href="catalogo.html?marca=doterra">Explorar produtos dōTERRA <span aria-hidden="true">→</span></a>
+                </div>
             </div>
         </section>
     </main>

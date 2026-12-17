@@ -6,8 +6,22 @@
 })(typeof globalThis !== "undefined" ? globalThis : window, function () {
     "use strict";
 
+    function cleanSearch(value) {
+        return String(value ?? "").trim().replace(/\s+/g, " ");
+    }
+
     function normalize(value) {
-        return String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+        return cleanSearch(value).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    }
+
+    function readFilters(products, params) {
+        const brand = normalize(params.get("marca"));
+        const category = normalize(params.get("categoria"));
+        return {
+            search: cleanSearch(params.get("q")),
+            brand: products.find(p => normalize(p.marcaSlug) === brand)?.marcaSlug || "",
+            category: products.find(p => normalize(p.categoria) === category)?.categoria || ""
+        };
     }
 
     function filterProducts(products, filters = {}) {
@@ -20,5 +34,5 @@
         });
     }
 
-    return { normalize, filterProducts };
+    return { cleanSearch, normalize, readFilters, filterProducts };
 });

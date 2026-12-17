@@ -1,0 +1,91 @@
+.brands-intro {
+    text-align: center;
+    padding-block: clamp(1.5rem, 3vw, 2.8rem) .5rem;
+}
+.brands-intro h1, .brand-story h2 {
+    letter-spacing: -.04em;
+    text-wrap: balance;
+}
+.brands-intro h1 { font-size: clamp(2.2rem, 4vw, 3rem); }
+.brands-intro p, .brand-story p {
+    color: var(--color-ink-muted);
+    line-height: 1.6;
+    text-wrap: pretty;
+}
+.brands-intro p { margin: .6rem auto .5rem; max-width: 45ch; }
+.brands-intro nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0 clamp(1rem, 5vw, 3rem);
+}
+.brands-intro a, .brand-story a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    gap: .6rem;
+    color: var(--color-primary);
+    font-weight: 600;
+    font-size: .925rem;
+    text-decoration: underline;
+    text-decoration-color: var(--color-border-strong);
+    text-underline-offset: .36em;
+    transition: text-decoration-color .2s ease;
+}
+.brands-intro a:is(:hover, :focus-visible), .brand-story a:is(:hover, :focus-visible) {
+    text-decoration-color: currentColor;
+}
+
+#biozenthi { --wash: #f6dfbc; --accent: #865326; }
+#herbia { --wash: #dce7d3; --accent: #3c6139; --origin: 72%; }
+#doterra { --wash: #e5daed; --accent: #645078; }
+.brand-story {
+    padding-block: 1.2rem;
+    scroll-margin-top: .6rem;
+    background: radial-gradient(ellipse 75% 48% at 50% 32%, var(--wash), transparent);
+}
+.brand-story:focus-visible { outline-offset: -4px; }
+.brand-story__inner {
+    display: grid;
+    align-items: center;
+    max-width: 72rem;
+    gap: .5rem;
+}
+.brand-story__photo {
+    width: min(100%, 30rem);
+    height: auto;
+    margin: auto;
+    mask-image: linear-gradient(to right, transparent, black 12% 88%, transparent),
+                linear-gradient(to bottom, transparent, black 10% 85%, transparent);
+    mask-composite: intersect;
+}
+.brand-story__copy {
+    max-width: 44ch;
+    margin-inline: auto;
+}
+.brand-story__logo {
+    width: auto;
+    height: clamp(3.5rem, 6vw, 4.75rem);
+    object-fit: contain;
+    mix-blend-mode: multiply;
+}
+#herbia .brand-story__logo, #doterra .brand-story__logo {
+    mix-blend-mode: normal;
+    height: clamp(4.25rem, 7vw, 5.5rem);
+    mask-image: radial-gradient(ellipse 50% 50%, black 66%, transparent);
+}
+.brand-story h2 { font-size: clamp(1.75rem, 3.1vw, 2.65rem); margin-block: .65rem; }
+.brand-story a { color: var(--accent); margin-top: .55rem; }
+.brand-story a span { font-size: 1.2rem; transition: transform .2s ease; }
+.brand-story a:is(:hover, :focus-visible) span { transform: translateX(.2rem); }
+
+@media (min-width: 48rem) {
+    .brand-story {
+        padding-block: clamp(1.75rem, 4vw, 4rem);
+        background: radial-gradient(ellipse 43% 50% at var(--origin, 28%) 50%, var(--wash), transparent);
+    }
+    .brand-story__inner { grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); }
+    .brand-story__photo { width: 100%; max-width: 34rem; }
+    .brand-story__copy { width: 100%; }
+    #herbia .brand-story__photo { grid-column: 2; grid-row: 1; }
+}

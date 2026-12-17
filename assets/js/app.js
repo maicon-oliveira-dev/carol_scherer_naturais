@@ -3,7 +3,9 @@
 
     const products = window.CAROL_PRODUCTS || [];
     const root = document.body.dataset.root || "./";
-    const productUrl = id => root + "pages/produto.html?id=" + encodeURIComponent(id);
+    const context = new URLSearchParams();
+    const productUrl = id => root + "pages/produto.html?id=" + encodeURIComponent(id) +
+        (context.size ? "&" + context : "");
     const element = (tag, className, text) => {
         const node = document.createElement(tag);
         if (className) node.className = className;
@@ -37,19 +39,45 @@
         target.replaceChildren(...list.map(card));
     }
 
-    const featured = document.querySelector("#featured-products");
-    if (featured) {
-        const ids = [
-            "biozenthi-piugene-serum-vitamina-c-50",
-            "herbia-espuma-de-limpeza-facial",
-            "doterra-lavender-lavanda",
-            "herbia-gel-creme-facial-triplo-acido-hialuronico"
-        ];
-        renderCards(featured, ids.map(id => products.find(product => product.id === id)).filter(Boolean));
-    }
-
     const filters = document.querySelector("#catalog-filters");
     if (filters) {
+        // A luz acompanha a embalagem mesmo quando os filtros mudam a ordem.
+        const lightByCode = {
+            "1655": "#ffcf79", "1688": "#ffe998", "1012": "#fff6d9",
+            "1714": "#ffd3b0", "789": "#e4e9a5", HER3054: "#fff3d2",
+            HER2516: "#d6ebce", HER1006: "#c8efdf", HER3050: "#e2d8f6",
+            HER3068: "#ffdacd", "60203327": "#f6d4e8", "60203419": "#ffe47b",
+            "60203323": "#c9e8fb", "60203605": "#edc197", "60203421": "#cfe6be"
+        };
+        function showcaseItem(product, index) {
+            const ficha = window.CAROL_FICHAS[product.id];
+            const item = element("article", "product-editorial showcase-item");
+            item.dataset.marca = product.marcaSlug;
+            const scene = element("div", "product-scene");
+            if (ficha.embalagem) scene.dataset.embalagem = ficha.embalagem;
+            if (lightByCode[product.codigo]) scene.style.setProperty("--scene-light", lightByCode[product.codigo]);
+            const image = element("img");
+            image.src = root + product.imagem;
+            image.alt = "";
+            image.width = image.height = 800;
+            image.loading = index === 0 ? "eager" : "lazy";
+            scene.append(image);
+            const copy = element("div", "showcase-copy");
+            const link = element("a", "showcase-link", "Conhecer produto");
+            link.href = productUrl(product.id);
+            link.setAttribute("aria-label", "Conhecer produto — " + product.nome);
+            const arrow = element("span", "", "→");
+            arrow.setAttribute("aria-hidden", "true");
+            link.append(arrow);
+            const heading = element("div", "showcase-heading");
+            heading.append(
+                element("p", "showcase-meta", product.marca + " · " + product.apresentacao),
+                element("h2", "", product.nome)
+            );
+            copy.append(element("p", "showcase-summary", ficha.resumo), link);
+            item.append(heading, scene, copy);
+            return item;
+        }
         const search = document.querySelector("#filter-search");
         const brand = document.querySelector("#filter-brand");
         const category = document.querySelector("#filter-category");
@@ -62,38 +90,165 @@
             option.value = value;
             category.append(option);
         });
-        const params = new URLSearchParams(location.search);
-        search.value = params.get("q") || "";
-        if ([...brand.options].some(option => option.value === params.get("marca"))) brand.value = params.get("marca");
-        if (categories.includes(params.get("categoria"))) category.value = params.get("categoria");
+        const catalog = window.CAROL_CATALOG;
+        let editing = false;
 
-        function render(updateUrl) {
-            const list = window.CAROL_CATALOG.filterProducts(products, {
-                search: search.value, brand: brand.value, category: category.value
+        function render(replace = false) {
+            const query = catalog.cleanSearch(search.value);
+            const url = new URL(location.href);
+            for (const [key, value] of [["q", query], ["marca", brand.value], ["categoria", category.value]]) {
+                if (value) {
+                    context.set(key, value);
+                    url.searchParams.set(key, value);
+                } else {
+                    context.delete(key);
+                    url.searchParams.delete(key);
+                }
+            }
+            const list = catalog.filterProducts(products, {
+                search: query, brand: brand.value, category: category.value
             });
-            renderCards(grid, list);
+            grid.replaceChildren(...list.map(showcaseItem));
             count.textContent = list.length + (list.length === 1 ? " produto encontrado" : " produtos encontrados");
             empty.hidden = list.length > 0;
-            if (updateUrl) {
-                const url = new URL(location.href);
-                [["q", search.value.trim()], ["marca", brand.value], ["categoria", category.value]].forEach(([key, value]) => {
-                    if (value) url.searchParams.set(key, value);
-                    else url.searchParams.delete(key);
-                });
-                try { history.replaceState(null, "", url); } catch (_) { /* file:// pode restringir a URL. */ }
+            if (url.href === location.href) return false;
+            try {
+                if (replace) history.replaceState(history.state, "", url);
+                else history.pushState(null, "", url);
+                return true;
+            } catch (error) {
+                // Alguns navegadores restringem a History API em arquivos locais.
+                if (location.protocol !== "file:") throw error;
+                return false;
             }
         }
-        filters.addEventListener("submit", event => { event.preventDefault(); render(true); });
-        search.addEventListener("input", () => render(true));
-        brand.addEventListener("change", () => render(true));
-        category.addEventListener("change", () => render(true));
-        filters.addEventListener("reset", () => setTimeout(() => render(true), 0));
-        render(false);
+
+        function restore() {
+            const saved = catalog.readFilters(products, new URLSearchParams(location.search));
+            search.value = saved.search;
+            brand.value = saved.brand;
+            category.value = saved.category;
+            editing = false;
+            render(true);
+        }
+
+        function finishSearch() {
+            search.value = catalog.cleanSearch(search.value);
+            editing = false;
+        }
+
+        // Uma entrada por edição, sem criar uma página para cada tecla.
+        search.addEventListener("input", () => {
+            if (render(editing)) editing = true;
+        });
+        search.addEventListener("blur", finishSearch);
+        filters.addEventListener("submit", event => {
+            event.preventDefault();
+            finishSearch();
+            render();
+            if (window.matchMedia("(pointer: coarse)").matches) search.blur();
+        });
+        for (const select of [brand, category]) {
+            select.addEventListener("change", () => {
+                finishSearch();
+                render();
+            });
+        }
+        filters.addEventListener("reset", event => {
+            event.preventDefault();
+            search.value = brand.value = category.value = "";
+            editing = false;
+            render();
+        });
+        window.addEventListener("popstate", restore);
+        window.addEventListener("pageshow", event => {
+            if (event.persisted) restore();
+        });
+        restore();
+    }
+
+    function productNotes(product, ficha, source) {
+        const notes = document.querySelector("#product-details").content.cloneNode(true).firstElementChild;
+        for (const [panel, content] of [["about", ficha.sobre], ["features", ficha.caracteristicas], ["use", ficha.uso]]) {
+            const target = notes.querySelector("#panel-" + panel);
+            for (const paragraph of content.split("\n")) target.append(element("p", "", paragraph));
+        }
+        const tabs = [...notes.querySelectorAll('[role="tab"]')];
+        function activate(current) {
+            for (const tab of tabs) {
+                const active = tab === current;
+                tab.tabIndex = active ? 0 : -1;
+                tab.setAttribute("aria-selected", String(active));
+                notes.querySelector("#" + tab.getAttribute("aria-controls")).hidden = !active;
+            }
+            current.focus();
+        }
+        tabs.forEach((tab, i) => {
+            tab.addEventListener("click", () => activate(tab));
+            tab.addEventListener("keydown", event => {
+                const next = {
+                    ArrowLeft: (i + tabs.length - 1) % tabs.length,
+                    ArrowRight: (i + 1) % tabs.length,
+                    Home: 0, End: tabs.length - 1
+                }[event.key];
+                if (!Number.isInteger(next)) return;
+                event.preventDefault();
+                activate(tabs[next]);
+            });
+        });
+        source.textContent = "Ficha oficial da " + product.marca + " ↗";
+        source.setAttribute("aria-label", "Ficha oficial da " + product.marca + " (abre em nova aba)");
+        const credit = element("div", "product-credit");
+        credit.append(source, element("span", "", product.categoria + " · Ref. " + product.codigo));
+        notes.append(credit);
+        return notes;
+    }
+
+    function appendRoutine(detail, product) {
+        const steps = window.CAROL_ROUTINES?.resolve(product.id, products);
+        if (!steps?.length) return new Set();
+        const section = document.querySelector("#care-routine-template").content.cloneNode(true);
+        const list = section.querySelector("ol");
+        steps.forEach((step, index) => {
+            const item = element("li");
+            item.dataset.tone = step.tone;
+            const title = element("h3");
+            const number = element("span", "routine-number", String(index + 1).padStart(2, "0"));
+            number.setAttribute("aria-hidden", "true");
+            title.append(number, step.label);
+            const scene = element("div", "routine-scene");
+            const image = element("img");
+            image.alt = "";
+            image.width = image.height = 800;
+            image.loading = "lazy";
+            image.src = root + step.product.imagem;
+            scene.append(image);
+            const copy = element("div", "routine-copy");
+            copy.append(
+                element("p", "routine-meta", step.product.marca + " · " + step.product.apresentacao),
+                element("p", "routine-name", step.product.nome),
+                element("p", "routine-note", step.note)
+            );
+            const link = element("a", "text-link", "Conhecer produto");
+            link.href = productUrl(step.id);
+            link.setAttribute("aria-label", "Conhecer produto — " + step.product.nome);
+            copy.append(link);
+            item.append(title, scene, copy);
+            list.append(item);
+        });
+        detail.append(section);
+        return new Set(steps.map(step => step.id));
     }
 
     const detail = document.querySelector("#product-detail");
     if (detail) {
-        const id = new URLSearchParams(location.search).get("id");
+        const params = new URLSearchParams(location.search);
+        const id = params.get("id");
+        const query = params.get("q")?.trim();
+        if (query) context.set("q", query);
+        if (products.some(p => p.marcaSlug === params.get("marca"))) context.set("marca", params.get("marca"));
+        if (products.some(p => p.categoria === params.get("categoria"))) context.set("categoria", params.get("categoria"));
+        if (context.size) document.querySelector("#catalog-return").href = "catalogo.html?" + context;
         const product = products.find(item => item.id === id);
         if (!product) {
             document.querySelector("#product-missing").hidden = false;
@@ -101,6 +256,11 @@
             document.title = product.nome + " | Carol Scherer Naturais";
             const layout = element("div", "product-detail");
             const media = element("div", "product-detail__image");
+            const ficha = window.CAROL_FICHAS[product.id];
+            detail.parentElement.classList.add("product-editorial");
+            detail.parentElement.dataset.marca = product.marcaSlug;
+            media.classList.add("product-scene");
+            if (ficha.embalagem) media.dataset.embalagem = ficha.embalagem;
             const image = element("img");
             image.src = root + product.imagem;
             image.alt = product.nome;
@@ -108,28 +268,38 @@
             image.height = 800;
             media.append(image);
             const info = element("div");
-            info.append(element("p", "eyebrow", product.marca), element("h1", "", product.nome));
-            const facts = element("div", "product-detail__facts");
-            [
-                ["Apresentação", product.apresentacao],
-                ["Categoria", product.categoria],
-                ["Código de referência", product.codigo]
-            ].forEach(([label, value]) => facts.append(element("p", "", label + " · " + value)));
             const consult = element("button", "button button--primary", "Preparar consulta");
             consult.type = "button";
             consult.addEventListener("click", () => openConsultation(product));
             const source = element("a", "text-link", "Consultar ficha de referência");
-            source.href = product.fonte;
+            source.href = ficha.fonte || product.fonte;
             source.target = "_blank";
             source.rel = "noopener noreferrer";
-            info.append(facts, element("p", "product-card__meta", "Preço e disponibilidade sob consulta."), consult, element("p", "form-status"));
-            info.append(source);
+            const price = element("p", "product-card__meta", "Preço e disponibilidade sob consulta.");
             layout.append(media, info);
             detail.append(layout);
-            const related = products.filter(item => item.marcaSlug === product.marcaSlug && item.id !== product.id);
+            const heading = element("div", "product-heading");
+            const line = ficha.linha;
+            heading.append(
+                element("p", "eyebrow", line ? product.marca + " · " + line : product.marca),
+                element("h1", "", line ? product.nome.slice(line.length).trim() : product.nome)
+            );
+            layout.prepend(heading);
+            info.className = "product-intro";
+            info.append(
+                element("p", "product-summary", ficha.resumo),
+                element("p", "product-volume", product.apresentacao),
+                consult, price
+            );
+            detail.append(productNotes(product, ficha, source));
+            const inRoutine = appendRoutine(detail, product);
+            const related = products.filter(item =>
+                item.marcaSlug === product.marcaSlug && item.id !== product.id && !inRoutine.has(item.id)
+            );
             if (related.length) {
                 document.querySelector("#related-products").hidden = false;
-                renderCards(document.querySelector("#related-grid"), related);
+                document.querySelector("#related-products h2").textContent = "Continue explorando";
+                renderCards(document.querySelector("#related-grid"), related.slice(0, 3));
             }
         }
     }
