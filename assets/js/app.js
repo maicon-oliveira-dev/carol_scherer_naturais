@@ -13,6 +13,44 @@
         return node;
     };
 
+    function renderFooter() {
+        const nav = document.querySelector(".footer-links");
+        if (!nav) return;
+        const addLink = (name, href, icon) => {
+            const link = element("a");
+            link.href = href;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            link.setAttribute("aria-label", name + " (abre em nova aba)");
+            link.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${icon}</svg>`;
+            nav.append(link);
+        };
+        addLink("Ver endereço no Google Maps",
+            "https://www.google.com/maps/search/?api=1&query=Carol+Scherer+Cosm%C3%A9ticos%2C+Rua+Bar%C3%A3o+do+Rio+Branco%2C+148%2C+S%C3%A3o+Bento+do+Sul%2C+SC",
+            '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>');
+        addLink("Instagram da Carol Scherer", "https://www.instagram.com/carolscherercosmeticos/",
+            '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.5" cy="6.6" r=".6"/>');
+        const phone = window.CAROL_CONFIG?.whatsapp;
+        if (/^\d{10,15}$/.test(phone)) {
+            addLink("Conversar com a Carol no WhatsApp", "https://wa.me/" + phone,
+                '<path d="M4 17.2a9.6 9.6 0 1 1 3.1 3L2.5 21.5Z"/>' +
+                '<path stroke="none" fill="currentColor" d="M8.3 6.9c.4-.2 1-.1 1.2.4l1 2.3c.1.3 0 .6-.2.9l-.8.9c.8 1.5 1.8 2.4 3.4 3.1l.9-1.1c.2-.3.5-.4.9-.2l2.2 1c.4.2.5.5.4.9-.2 1.5-1.5 2.4-3 2.2-3.4-.5-7.5-4.2-7.8-7.5-.1-1.1.6-2.4 1.8-2.9Z"/>');
+        }
+    }
+
+    renderFooter();
+
+    const aboutContact = document.querySelector("#about-contact");
+    if (aboutContact) {
+        const url = window.CAROL_CONSULTA.whatsappUrl(
+            "Olá, Carol! Conheci seu catálogo e gostaria de conversar sobre os produtos."
+        );
+        if (url) {
+            aboutContact.href = url;
+            aboutContact.hidden = false;
+        }
+    }
+
     function card(product) {
         const link = element("a", "product-card");
         link.href = productUrl(product.id);
@@ -268,9 +306,10 @@
             image.height = 800;
             media.append(image);
             const info = element("div");
-            const consult = element("button", "button button--primary", "Preparar consulta");
-            consult.type = "button";
-            consult.addEventListener("click", () => openConsultation(product));
+            const consult = document.querySelector("#product-contact").content.cloneNode(true);
+            const text = window.CAROL_CONSULTA.productMessage(product);
+            setWhatsappLink(consult.querySelector("a"), text);
+            consult.querySelector("button").addEventListener("click", () => openConsultation(text));
             const source = element("a", "text-link", "Consultar ficha de referência");
             source.href = ficha.fonte || product.fonte;
             source.target = "_blank";
@@ -304,23 +343,23 @@
         }
     }
 
+    if (!detail) return;
     const dialog = document.querySelector("#consulta-dialog");
     const message = document.querySelector("#consulta-message");
     const status = document.querySelector("#consulta-status");
     const whatsapp = document.querySelector("#whatsapp-consulta");
-    const number = String(window.CAROL_CONFIG?.whatsapp || "").replace(/\D/g, "");
-    function updateWhatsapp() {
-        if (!/^\d{10,15}$/.test(number)) {
-            whatsapp.hidden = true;
-            whatsapp.removeAttribute("href");
-            return;
-        }
-        whatsapp.href = "https://wa.me/" + number + "?text=" + encodeURIComponent(message.value);
-        whatsapp.hidden = false;
+    function setWhatsappLink(link, text) {
+        const href = window.CAROL_CONSULTA.whatsappUrl(text);
+        link.hidden = !href;
+        if (href) link.href = href;
+        else link.removeAttribute("href");
     }
-    function openConsultation(product) {
-        message.value = "Olá, Carol! Gostaria de consultar o preço e a disponibilidade de " + product.nome + " (" + product.apresentacao + ").";
+    function updateWhatsapp() {
         status.textContent = "";
+        setWhatsappLink(whatsapp, message.value);
+    }
+    function openConsultation(text) {
+        message.value = text;
         updateWhatsapp();
         dialog.showModal();
     }
@@ -333,7 +372,8 @@
         } catch (_) {
             message.focus();
             message.select();
-            const copied = document.execCommand("copy");
+            let copied = false;
+            try { copied = document.execCommand("copy"); } catch (_) { /* A seleção permite cópia manual. */ }
             status.textContent = copied ? "Mensagem copiada." : "Mensagem selecionada. Use Ctrl+C ou a opção Copiar.";
         }
     });

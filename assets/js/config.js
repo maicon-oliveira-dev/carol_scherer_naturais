@@ -1,4 +1,4 @@
-/* Informe o número com DDI e DDD após confirmação de Carol. Exemplo de formato, sem número real: 55 + DDD + número. */
+/* WhatsApp com DDI e DDD. Deixe vazio para oferecer apenas a cópia. */
 window.CAROL_CONFIG = {
-    whatsapp: ""
+    whatsapp: "5547997854773"
 };

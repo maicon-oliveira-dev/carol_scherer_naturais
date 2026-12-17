@@ -43,11 +43,50 @@ h1, h2, h3 { line-height: 1.08; font-weight: 400; }
 .brand-card strong { font: 400 clamp(1.8rem, 3vw, 2.7rem)/1 var(--font-display); letter-spacing: -.04em; }
 .brand-card b { position: absolute; right: 1.4rem; bottom: 1.3rem; z-index: 1; font-size: 1.35rem; font-weight: 400; }
 .brand-card:hover { border-color: var(--color-sage-text); }
-.site-footer { background: var(--color-primary); color: #f5f0e4; padding-block: 2.5rem; }
-.footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
-.footer-inner strong { font: 400 1.5rem var(--font-display); }
-.footer-inner p { font-size: .9rem; margin-top: .3rem; color: #d5ddd4; }
-.footer-inner a { text-decoration: underline; text-underline-offset: .2em; }
+.site-footer {
+    --footer-gold: #e6cb95;
+    background: var(--color-primary);
+    color: var(--color-canvas);
+    padding-block: clamp(2.25rem, 5vw, 4.5rem);
+}
+.footer-inner, .footer-links { display: flex; align-items: center; }
+.footer-inner { justify-content: space-between; gap: 1.25rem; }
+.footer-inner strong { font: 400 clamp(1.55rem, 2.5vw, 2rem)/1.2 var(--font-display); }
+.footer-inner address { margin-top: 1rem; font: normal .95rem/1.65 var(--font-sans); color: #efeade; }
+.footer-links {
+    gap: .65rem;
+    border-left: 1px solid rgb(230 203 149 / 35%);
+    padding-left: clamp(1.5rem, 4vw, 4rem);
+}
+.footer-links a {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    transition: color var(--transition-fast), background-color var(--transition-fast);
+}
+.footer-links svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.55;
+    stroke-linejoin: round;
+}
+.footer-links a:is(:hover, :focus-visible) {
+    color: var(--footer-gold);
+    background: rgb(230 203 149 / 9%);
+}
+.footer-links a:focus-visible { outline: 2px solid var(--footer-gold); outline-offset: 2px; }
+@media (max-width: 42rem) {
+    .footer-inner { flex-direction: column; text-align: center; }
+    .footer-links {
+        border-left: none;
+        border-top: 1px solid rgb(230 203 149 / 35%);
+        padding: 1rem 0 0;
+    }
+}
 .consulta-dialog { width: min(30rem, calc(100% - 2rem)); padding: 2rem; border: 1px solid var(--color-border); border-radius: .9rem; background: var(--color-surface); color: var(--color-ink); }
 .consulta-dialog::backdrop { background: #17251dcc; }
 .consulta-dialog h2 { margin: .4rem 0 .75rem; font-size: 2rem; }
